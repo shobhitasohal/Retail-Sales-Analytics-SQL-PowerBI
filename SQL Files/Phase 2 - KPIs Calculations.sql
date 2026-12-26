@@ -10,7 +10,7 @@ Select
 	Count(distinct order_number) as total_orders,
 	sum(sales_amount) as total_sales,
 	sum(quantity) as total_units_sold,
-	AVG(sales_amount)              AS avg_order_value,
+	SUM(sales_amount) / COUNT(DISTINCT order_number) AS avg_order_value,
     SUM(sales_amount) / COUNT(DISTINCT customer_key) AS revenue_per_customer
 FROM gold.fact_sales
 where order_date is not null
